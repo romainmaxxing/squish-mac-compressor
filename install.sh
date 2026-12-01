@@ -52,7 +52,7 @@ esac
 VER="$("$DEST" --version | awk '{print $2}')"
 echo "  ${G}✔ $NAME $VER installed${N} ${D}→ $DEST${N}"
 
-# Anonymous install counter: OS, CPU and version only (no IP stored, nothing else sent).
+# Install counter: OS, CPU and version only (the server keeps the IP address 90 days, nothing else sent).
 # Opt out with SQUISH_NO_PING=1.
 if [ -z "${SQUISH_NO_PING:-}" ] && [ -z "${CI:-}" ]; then
   curl -fsS -m 3 -o /dev/null "https://get.squish-compressor.com/ping?ev=install&os=$(uname -s)&arch=$(uname -m)&v=$VER" 2>/dev/null || true
